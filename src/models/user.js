@@ -1,6 +1,6 @@
 import { Model } from "sequelize";
 import bcrypt from "bcrypt";
-import serverConfig from "../config/server-config.js";
+import { SALT_ROUNDS } from "../config/server-config.js";
 
 export default (sequelize, DataTypes) => {
   class User extends Model {
@@ -40,7 +40,7 @@ export default (sequelize, DataTypes) => {
   User.beforeCreate(function encrypt(user) {
     const encryptedPassword = bcrypt.hashSync(
       user.password,
-      +serverConfig.SALT_ROUNDS
+      +SALT_ROUNDS
     );
     user.password = encryptedPassword;
   });

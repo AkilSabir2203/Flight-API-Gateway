@@ -1,9 +1,9 @@
 import CrudRepository from "./crud-repository.js";
-import { User } from "../models/index.js";
+import db from "../models/index.js";
 
 class UserRepository extends CrudRepository {
   constructor() {
-    super(User);
+    super(db.User);
   }
 
   async getUserByEmail(email) {

@@ -13,12 +13,10 @@ export async function signup(req, res) {
       email: req.body.email,
       password: req.body.password,
     });
-    SuccessResponse.data = user;
-    return res.status(StatusCodes.CREATED).json(SuccessResponse);
+    return res.status(StatusCodes.CREATED).json({ ...SuccessResponse, data: user });
   } catch (error) {
     console.log(error);
-    ErrorResponse.error = error;
-    return res.status(error.statusCode).json(ErrorResponse);
+    return res.status(error.statusCode).json({ ...ErrorResponse, error });
   }
 }
 
@@ -31,12 +29,10 @@ export async function signin(req, res) {
       email: req.body.email,
       password: req.body.password,
     });
-    SuccessResponse.data = user;
-    return res.status(StatusCodes.CREATED).json(SuccessResponse);
+    return res.status(StatusCodes.CREATED).json({ ...SuccessResponse, data: user });
   } catch (error) {
     console.log(error);
-    ErrorResponse.error = error;
-    return res.status(error.statusCode).json(ErrorResponse);
+    return res.status(error.statusCode).json({ ...ErrorResponse, error });
   }
 }
 
@@ -49,11 +45,9 @@ export async function addRoleToUser(req, res) {
       role: req.body.role,
       id: req.body.id,
     });
-    SuccessResponse.data = user;
-    return res.status(StatusCodes.CREATED).json(SuccessResponse);
+    return res.status(StatusCodes.CREATED).json({ ...SuccessResponse, data: user });
   } catch (error) {
     console.log(error);
-    ErrorResponse.error = error;
-    return res.status(error.statusCode).json(ErrorResponse);
+    return res.status(error.statusCode).json({ ...ErrorResponse, error });
   }
 }

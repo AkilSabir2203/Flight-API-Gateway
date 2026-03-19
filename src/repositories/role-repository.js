@@ -1,13 +1,13 @@
 import CrudRepository from "./crud-repository.js";
-import { Role } from "../models/index.js";
+import db from "../models/index.js";
 
 class RoleRepository extends CrudRepository {
   constructor() {
-    super(Role);
+    super(db.Role);
   }
 
   async getRoleByName(name) {
-    const role = await Role.findOne({
+    const role = await this.model.findOne({
       where: { name },
     });
     return role;
